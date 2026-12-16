@@ -12,7 +12,7 @@ export function SessionProvider({ children }) {
     try { return await api('/auth/me', 'GET', undefined, signal) }
     catch (error) {
       if (error.status === 401) return null
-      if (error.message?.startsWith('Unable to reach')) return null
+      if ([502,503,504].includes(error.status) || error.message?.startsWith('Unable to reach') || error.message === 'The API is unavailable. Try again shortly.') return null
       throw error
     }
   }, refetchInterval: q => q.state.data ? 45000 : false })

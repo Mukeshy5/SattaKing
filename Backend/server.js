@@ -13,7 +13,7 @@ const { remind } = require('./services/events')
 const routes = require('./routes')
 const sockets = require('./socket')
 
-async function start(port = config.PORT) {
+async function createApp() {
   await connect()
   await write(() => recover())
   const app = express()
@@ -37,6 +37,11 @@ async function start(port = config.PORT) {
   express.json({ limit: '24kb' }), cookieParser(), routes)
   app.use((req, res) => res.status(404).json({ message: 'Endpoint not found.' }))
   app.use(errors)
+  return { app, server, io }
+}
+
+async function start(port = config.PORT) {
+  const { app, server, io } = await createApp()
   await new Promise((resolve, reject) => {
     server.once('error', reject)
     server.listen(port, config.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1', resolve)
@@ -69,4 +74,10 @@ if (require.main === module) {
     process.exit(1)
   })
 }
-module.exports = { start }
+let serverlessApp
+async function handler(req, res) {
+  if (!serverlessApp) serverlessApp = createApp().then(({ app }) => app)
+  const app = await serverlessApp
+  return app(req, res)
+}
+module.exports = { start, createApp, handler }

@@ -3,12 +3,22 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { io } from 'socket.io-client'
 import { api, origin, query } from '../services/api'
 
+const fallbackNow = new Date()
+const fallbackBoard = {
+  date: fallbackNow.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }),
+  time: new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(fallbackNow),
+  days: [],
+  startingCredits: 1000,
+  cities: [],
+}
+
 export function usePublicBoard() {
   const cache = useQueryClient()
   const [connected, setConnected] = useState(false)
   const board = useQuery({
     queryKey: ['public', 'board'],
     queryFn: ({ signal }) => api('/public/board', 'GET', undefined, signal),
+    placeholderData: fallbackBoard,
     refetchInterval: 30000,
     refetchOnWindowFocus: 'always',
   })
