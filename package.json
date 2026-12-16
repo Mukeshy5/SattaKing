@@ -1,0 +1,11 @@
+{
+  "name": "citypick",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix Backend && npm ci --prefix Frontend && node Backend/config/setup.js",
+    "dev": "node dev.js",
+    "build": "npm run build --prefix Frontend",
+    "test": "npm test --prefix Backend",
+    "lint": "npm run lint --prefix Frontend"
+  }
+}
