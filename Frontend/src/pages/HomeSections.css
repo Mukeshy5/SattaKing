@@ -30,6 +30,49 @@
 .home-heading .text-link { font-size: 14px }
 .home-heading .icon-btn { background: white; border: 1px solid var(--line) }
 
+/* Expanded public homepage */
+.cp-section-kicker { color: #9a6818; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 7px }
+.cp-status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #cfe9df; background: #effaf6; color: #17735a; border-radius: 30px; padding: 7px 12px; font-size: 12px; font-weight: 700; white-space: nowrap }
+.cp-status i { width: 7px; height: 7px; border-radius: 50%; background: #21a77d; box-shadow: 0 0 0 4px #21a77d18 }
+.cp-stat-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px }
+.cp-stat-grid article { display: flex; align-items: flex-start; gap: 15px; min-width: 0; border: 1px solid var(--line); border-radius: 17px; background: white; padding: 21px }
+.cp-stat-icon { width: 43px; height: 43px; display: grid; place-items: center; flex-shrink: 0; border-radius: 12px; background: #edf3fc; color: #315b96 }
+.cp-stat-grid article:nth-child(2) .cp-stat-icon { background: #fff3d6; color: #9a6818 }
+.cp-stat-grid article:nth-child(3) .cp-stat-icon { background: #e8f7ef; color: #25795e }
+.cp-stat-grid strong { display: block; font-size: 28px; line-height: 1; letter-spacing: -.05em }
+.cp-stat-grid h3 { font-size: 14px; margin-top: 8px }
+.cp-stat-grid p { margin-top: 4px; font-size: 12px; line-height: 1.55 }
+.cp-benefits { display: grid; grid-template-columns: minmax(220px,.75fr) 2fr; gap: clamp(25px,5vw,65px); align-items: start; border-radius: 22px; background: linear-gradient(135deg,#eef3fa,#fafcff); border: 1px solid #dee7f2; padding: clamp(25px,4vw,48px) }
+.cp-benefit-heading h2 { max-width: 420px }
+.cp-benefit-heading > p:last-child { margin-top: 12px; line-height: 1.8 }
+.cp-benefit-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px }
+.cp-benefit-grid article { min-width: 0; min-height: 194px; border: 1px solid #dde6f1; border-radius: 16px; background: white; padding: 21px }
+.cp-benefit-grid article > span { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #ecf3ff; color: #315b96; margin-bottom: 19px }
+.cp-benefit-grid article:nth-child(2) > span { background: #fff3d6; color: #986419 }
+.cp-benefit-grid article:nth-child(3) > span { background: #eaf7f1; color: #24775b }
+.cp-benefit-grid h3 { font-size: 16px }
+.cp-benefit-grid p { margin-top: 8px; font-size: 12px; line-height: 1.7 }
+.cp-city-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px }
+.cp-city-card { display: grid; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: white; padding: 18px 20px 16px; overflow-wrap: anywhere }
+.cp-city-card:hover { border-color: #b9c9de; transform: translateY(-2px); box-shadow: 0 9px 24px #1024430c }
+.cp-city-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px }
+.cp-city-card-top > span { display: inline-flex; align-items: center; gap: 7px; color: #71809a; font-size: 11px; font-weight: 800; letter-spacing: .08em }
+.cp-city-card-top svg { width: 16px; height: 16px }
+.cp-city-card h3 { font-size: 19px }
+.cp-city-card > p { margin-top: 4px; font-size: 12px }
+.cp-city-card-bottom { display: flex; align-items: end; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px }
+.cp-city-card-bottom span { color: var(--muted); font-size: 11px }
+.cp-city-card-bottom strong { min-width: 52px; text-align: center; border-radius: 9px; background: #fff0c4; color: #6a4a12; padding: 7px 8px; font-size: 15px }
+.cp-responsible { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 35px; border: 1px solid #e2d4af; border-radius: 20px; background: radial-gradient(ellipse at 100% 0,#fff1c9,transparent 55%),#fffaf0; padding: clamp(25px,3.5vw,42px) }
+.cp-responsible-copy { display: flex; align-items: flex-start; gap: 17px }
+.cp-responsible-copy h2 { margin: 0 }
+.cp-responsible-copy p:last-child { max-width: 680px; margin-top: 8px; line-height: 1.75 }
+.cp-responsible-icon { width: 48px; height: 48px; display: grid; place-items: center; flex-shrink: 0; border-radius: 14px; background: #f6cd72; color: #6b5017 }
+.cp-responsible-actions { display: grid; gap: 10px; justify-items: start }
+.cp-responsible-actions > span { display: flex; align-items: center; gap: 8px; color: #526078; font-size: 12px; font-weight: 700 }
+.cp-responsible-actions > span svg { width: 16px; height: 16px; color: #a3751b }
+.cp-responsible-actions .btn { margin-top: 6px }
+
 /* City illustrations and daily schedule */
 .cp-postcards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px }
 .cp-postcard {
@@ -134,6 +177,8 @@
   .cp-score { gap: 4%; grid-template-columns: .95fr 1.05fr }
   .cp-calc { padding: 22px }
   .cp-next { padding: 20px }
+  .cp-benefits { grid-template-columns: 1fr; }
+  .cp-benefit-heading { max-width: 650px }
 }
 @media (max-width: 865px) {
   .public-site [id] { scroll-margin-top: 131px }
@@ -156,6 +201,10 @@
   .cp-city-copy > span { font-size: 12px }
   .city-art { mask-image: linear-gradient(to right,transparent,#000 45%) }
   .cp-postcard { min-height: 130px }
+  .cp-stat-grid { grid-template-columns: 1fr }
+  .cp-stat-grid article { align-items: center }
+  .cp-city-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .cp-responsible { grid-template-columns: 1fr; gap: 20px }
 }
 @media (max-width: 620px) {
   .cp-intro { display: none }
@@ -202,6 +251,20 @@
   .cp-footer-columns h3 { font-size: 13px }
   .cp-footer-bar { font-size: 11px }
   .cp-footer-bar span:nth-child(2) { order: 1; width: 100% }
+  .cp-status { font-size: 10px }
+  .cp-stat-grid { gap: 10px }
+  .cp-stat-grid article { padding: 16px }
+  .cp-stat-grid strong { font-size: 24px }
+  .cp-benefits { border-radius: 17px; padding: 22px 16px }
+  .cp-benefit-grid { grid-template-columns: 1fr }
+  .cp-benefit-grid article { min-height: 0; padding: 18px }
+  .cp-benefit-grid article > span { margin-bottom: 13px }
+  .cp-city-grid { grid-template-columns: 1fr }
+  .cp-city-card { padding: 16px 17px 14px }
+  .cp-responsible { padding: 20px 16px }
+  .cp-responsible-copy { gap: 12px }
+  .cp-responsible-icon { width: 42px; height: 42px }
+  .cp-responsible-copy h2 { font-size: 21px }
 }
 @media (max-height: 510px) {
   .public-site .site-head { position: static }

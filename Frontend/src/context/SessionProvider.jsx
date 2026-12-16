@@ -10,7 +10,11 @@ export function SessionProvider({ children }) {
   const cache = useQueryClient()
   const session = useQuery({ queryKey: ['me'], queryFn: async ({ signal }) => {
     try { return await api('/auth/me', 'GET', undefined, signal) }
-    catch (error) { if (error.status === 401) return null; throw error }
+    catch (error) {
+      if (error.status === 401) return null
+      if (error.message?.startsWith('Unable to reach')) return null
+      throw error
+    }
   }, refetchInterval: q => q.state.data ? 45000 : false })
   const me = session.data
   const lastUnread = useRef(null)

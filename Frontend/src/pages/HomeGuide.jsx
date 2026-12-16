@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUp, ChevronDown, Coins, Languages, ShieldCheck } from 'lucide-react'
+import {
+  ArrowRight, ArrowUp, Building2, ChevronDown, CircleCheck, Clock3, Coins,
+  Languages, LockKeyhole, ShieldCheck, Sparkles, Trophy,
+} from 'lucide-react'
 import { Brand } from '../components/UI'
 import { number } from '../services/format'
 import { GuideArt } from '../assets/CityArt'
@@ -18,6 +21,83 @@ function HowToPlay({ me }) {
       <div className="cp-illustration"><GuideArt step={i+1}/></div>
       <div className="cp-guide-copy"><h3>{title}</h3><p>{desc}</p><Link className="text-link" to={href}>{label}<ArrowRight/></Link></div>
     </article>)}</div>
+  </section>
+}
+
+function PlatformOverview({ data }) {
+  const cities = data?.cities?.length || 0
+  const games = data?.cities?.flatMap(city => city.games) || []
+  const published = games.filter(game => game.state === 'Published').length
+  const stats = [
+    [Building2, cities, 'Cities in the directory', 'Browse schedules by location'],
+    [Clock3, games.length, 'Daily game rounds', 'Times shown in Indian Standard Time'],
+    [Trophy, published, 'Rounds published today', 'Numbers appear after admin verification'],
+  ]
+  return <section className="cp-overview home-section" aria-labelledby="platform-overview">
+    <div className="home-heading">
+      <div><p className="cp-section-kicker">Today on CityPick</p><h2 id="platform-overview">A complete daily results hub</h2>
+        <p>See city schedules, published numbers and credit activity without moving between separate pages.</p></div>
+      <span className="cp-status"><i/>Board updated live</span>
+    </div>
+    <div className="cp-stat-grid">{stats.map(([Icon, value, title, copy]) => <article key={title}>
+      <span className="cp-stat-icon"><Icon /></span>
+      <div><strong>{value}</strong><h3>{title}</h3><p>{copy}</p></div>
+    </article>)}</div>
+  </section>
+}
+
+function PlatformBenefits() {
+  const items = [
+    [CircleCheck, 'Clear result records', 'Each number is grouped by city, game and date so older results remain easy to find.'],
+    [Clock3, 'One reliable timeline', 'Opening time, prediction deadline, closing time and result time are displayed together.'],
+    [LockKeyhole, 'Private account activity', 'Sign in to review predictions and credit history. Public visitors can browse numbers freely.'],
+  ]
+  return <section className="cp-benefits home-section">
+    <div className="cp-benefit-heading">
+      <p className="cp-section-kicker">Built for everyday use</p>
+      <h2>Fast to check. Simple to understand.</h2>
+      <p>The board is designed to keep essential information visible, without hiding schedules or past numbers behind extra steps.</p>
+    </div>
+    <div className="cp-benefit-grid">{items.map(([Icon,title,copy]) => <article key={title}>
+      <span><Icon /></span><h3>{title}</h3><p>{copy}</p>
+    </article>)}</div>
+  </section>
+}
+
+function CityCoverage({ data }) {
+  const cities = data?.cities || []
+  if (!cities.length) return null
+  return <section className="cp-city-coverage home-section">
+    <div className="home-heading"><div><p className="cp-section-kicker">City coverage</p><h2>Daily boards across the network</h2>
+      <p>Open a city to view its games, timing and recent result history.</p></div>
+      <Link className="text-link" to="/?view=cities">Browse all cities <ArrowRight /></Link>
+    </div>
+    <div className="cp-city-grid">{cities.slice(0, 6).map(city => {
+      const games = city.games || []
+      const latest = games.find(game => game.last)?.last
+      return <Link key={city._id} className="cp-city-card" to={'/?view=history&city=' + city._id}>
+        <span className="cp-city-card-top"><span><Building2 />{city.code}</span><ArrowRight /></span>
+        <h3>{city.name}</h3>
+        <p>{games.length ? `${games.length} daily game${games.length === 1 ? '' : 's'}` : 'Schedule coming soon'}</p>
+        <div className="cp-city-card-bottom"><span>{latest ? 'Latest number' : 'Next update'}</span>
+          <strong>{latest ? latest.winningNumber : 'Waiting'}</strong></div>
+      </Link>
+    })}</div>
+  </section>
+}
+
+function ResponsiblePlay({ me }) {
+  return <section className="cp-responsible home-section">
+    <div className="cp-responsible-copy">
+      <span className="cp-responsible-icon"><ShieldCheck /></span>
+      <div><p className="cp-section-kicker">Safe, virtual play</p><h2>Entertainment without real-money risk</h2>
+        <p>CityPick is for entertainment. Credits have no cash value and cannot be purchased, withdrawn or exchanged for prizes.</p></div>
+    </div>
+    <div className="cp-responsible-actions">
+      <span><Sparkles />Set a comfortable point limit</span>
+      <span><Clock3 />Follow official game deadlines</span>
+      <Link className="btn outline-btn" to={!me ? '/register' : '/profile'}>{!me ? 'Create a free account' : 'Review my account'}<ArrowRight /></Link>
+    </div>
   </section>
 }
 
@@ -92,7 +172,15 @@ function Questions() {
 }
 
 export function HomeGuide({ data, me }) {
-  return <><HowToPlay me={me}/><ScorePreview data={data} me={me}/><Questions/></>
+  return <>
+    <PlatformOverview data={data}/>
+    <HowToPlay me={me}/>
+    <PlatformBenefits/>
+    <CityCoverage data={data}/>
+    <ScorePreview data={data} me={me}/>
+    <ResponsiblePlay me={me}/>
+    <Questions/>
+  </>
 }
 
 export function SiteFooter({ me, data }) {
