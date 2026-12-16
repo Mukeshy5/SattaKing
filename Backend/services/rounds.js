@@ -61,6 +61,8 @@ async function publish(adminId, input) {
   check(input.date < now.date || (input.date === now.date && now.time >= game.resultTime), 409, 'The declaration time has not arrived yet.')
   check(input.winningNumber >= game.minNumber && input.winningNumber <= game.maxNumber, 400, 'Winning number outside the permitted range.')
   check(!await Result.exists({ gameId: game._id, date: input.date }), 409, 'This result has already been published.')
+  // A failed standalone write may be waiting for the next recovery tick.
+  for (const p of await Prediction.find({ gameId: game._id, date: input.date, status: 'Processing' })) await debit(p)
   await Game.updateOne({ _id: game._id }, { $inc: { revision: 1 } })
   const result = await Result.create({
     ...input, adminId, publishedAt: new Date(), status: 'Published', cityName: game.cityId.name, gameName: game.name

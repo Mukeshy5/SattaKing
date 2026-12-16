@@ -24,7 +24,7 @@ async function start(port = config.PORT) {
   app.use(helmet(), require('compression')())
   app.get('/health', (req, res) => {
     const ok = mongoose.connection.readyState === 1
-    res.status(ok ? 200 : 503).json({ database: ok ? 'connected' : 'unavailable' })
+    res.status(ok ? 200 : 503).json({ app: 'citypick', database: ok ? 'connected' : 'unavailable' })
   })
   app.use('/api', cors({ origin: config.CLIENT_ORIGINS, credentials: true }), (req, res, next) => {
     res.set('Cache-Control', 'no-store')

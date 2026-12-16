@@ -128,7 +128,8 @@ async function dashboard(req, res) {
     data.credits = (await VirtualWallet.aggregate([{ $group: { _id: null, total: { $sum: '$balance' } } }]))[0]?.total || 0
     data.activity = await AdminActivityLog.find().sort('-createdAt').limit(6)
   } else {
-    data.notifications = await Notification.find({ userId: { $in: [null, req.account._id] } }).select('-readBy').sort('-createdAt').limit(3)
+    const recent = await Notification.find({ userId: { $in: [null, req.account._id] } }).sort('-createdAt').limit(3).lean()
+    data.notifications = recent.map(({ readBy, ...n }) => ({ ...n, read: readBy.some(x => x.equals(req.account._id)) }))
   }
   res.json(data)
 }

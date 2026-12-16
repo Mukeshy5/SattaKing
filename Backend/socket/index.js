@@ -9,6 +9,8 @@ module.exports = function socket(server) {
     allowRequest: (req, cb) => cb(null, !req.headers.origin || config.CLIENT_ORIGINS.includes(req.headers.origin))
   })
   io.engine.use(cookieParser())
+  // Guest sockets can receive board invalidations only. The default namespace still requires a valid session.
+  io.of('/public')
   io.use(async (socket, next) => {
     try {
       const { role, account, exp } = await verify(socket.request.cookies)

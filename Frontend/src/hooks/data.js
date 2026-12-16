@@ -6,8 +6,9 @@ import { api } from '../services/api'
 export const Session = createContext(null)
 export const useSession = () => useContext(Session)
 export function useData(path) {
+  const { me } = useSession()
   return useQuery({
-    queryKey: ['data', path], queryFn: ({ signal }) => api(path, 'GET', undefined, signal),
+    queryKey: ['data', me?._id, path], queryFn: ({ signal }) => api(path, 'GET', undefined, signal),
     enabled: Boolean(path), refetchInterval: 60000,
   })
 }

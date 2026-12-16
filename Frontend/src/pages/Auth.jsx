@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, LockKeyhole, Mail, ShieldCheck, UserRound } from 'lucide-react'
 import { useSession } from '../hooks/data'
-import { Brand, Field, Submit, values } from '../components/UI'
+import { Brand, Field, Modal, Submit } from '../components/UI'
+import { values } from '../services/format'
 import Skyline from '../assets/Skyline'
 
 export default function Auth({ admin = false, register = false }) {
+  const { search } = useLocation()
+  const navigate = useNavigate()
   const { authenticate } = useSession()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -20,20 +23,8 @@ export default function Auth({ admin = false, register = false }) {
     } catch (err) { setError(err.message) }
     finally { setBusy(false) }
   }
-  return <main className="auth">
-    <section className="night">
-      <Brand />
-      <div className="intro">
-        <h1>Your city.<br/><span>Your number.</span></h1>
-        <p>Pick a number, follow live results and earn virtual credits in daily city games.</p>
-      </div>
-      <Skyline />
-    </section>
-    <section className="sign-in">
-      <header><Brand /><Link className="switch" to={admin || register ? '/login' : '/admin/login'}>
-        {admin || register ? <UserRound /> : <ShieldCheck />}{admin || register ? 'Player login' : 'Admin login'}<ArrowUpRight /></Link></header>
-      <div className={'auth-inner ' + (register ? 'signup' : '')}>
-        <h1>{register ? 'Create account' : admin ? 'Admin login' : 'Welcome back'}</h1>
+  const form = <div className={'auth-inner ' + (register ? 'signup' : '')}>
+        {admin && <h1>Admin login</h1>}
         <p>{register ? 'Join CityPick to make your first prediction.' : admin ? 'Sign in to manage your city games.' : 'Sign in to your CityPick account.'}</p>
         <form onSubmit={submit} className={register ? 'form-grid' : 'stack'}>
           {register ? <>
@@ -49,9 +40,22 @@ export default function Auth({ admin = false, register = false }) {
           {error && <p role="alert" className="wide error">{error}</p>}
           <Submit className="gold wide" busy={busy}>{register ? 'Create account' : admin ? 'Sign in as admin' : 'Sign in'}<ArrowRight /></Submit>
         </form>
-        <div className="auth-alt">{admin ? <Link to="/login">Back to player login</Link> : register ? <>Already a member? <Link to="/login">Sign in</Link></> :
-          <>New to CityPick? <Link to="/register">Create account</Link></>}</div>
+        <div className="auth-alt">{admin ? <Link to="/">Back to live results</Link> : register ? <>Already a member? <Link replace to={'/login'+search}>Log in</Link></> :
+          <>New to CityPick? <Link replace to={'/register'+search}>Sign up</Link></>}</div>
       </div>
+  if (!admin) return <Modal title={register ? 'Create account' : 'Welcome back'} close={() => navigate('/'+search, {replace:true})}>{form}</Modal>
+  return <main className="auth">
+    <section className="night">
+      <Link to="/"><Brand /></Link>
+      <div className="intro">
+        <h1>Your city.<br/><span>Your number.</span></h1>
+        <p>Manage city games, publish results and review player activity.</p>
+      </div>
+      <Skyline />
+    </section>
+    <section className="sign-in">
+      <header><Brand /><Link className="switch" to="/login"><UserRound />Player login<ArrowUpRight /></Link></header>
+      {form}
       <footer><ShieldCheck size={16}/> Virtual credits only <span>•</span> No cash value</footer>
     </section>
   </main>

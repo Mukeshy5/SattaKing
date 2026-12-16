@@ -9,7 +9,7 @@ const config = z.object({
   CLIENT_ORIGINS: z.string().min(1).transform(v => v.split(',').map(x => new URL(x.trim()).origin)),
   JWT_SECRET: z.string().min(40),
   ADMIN_EMAIL: z.email().toLowerCase(),
-  ADMIN_PASSWORD: z.string().min(12).max(72).optional(),
+  ADMIN_PASSWORD: z.preprocess(v => v || undefined, z.string().min(12).max(72).optional()),
   STARTING_CREDITS: z.coerce.number().int().min(1).max(1000000).default(1000),
   COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0)

@@ -7,11 +7,14 @@ function dayOffset(date, n) {
   return new Date(Date.parse(date) + n * 86400000).toISOString().slice(0, 10)
 }
 function gameState(game, published, now = clock()) {
-  if (published) return 'Published'
   if (!game.active || !game.cityId?.active || game.cityId.deletedAt) return 'Inactive'
+  return roundState(game, published, now)
+}
+function roundState(game, published, now) {
+  if (published) return 'Published'
   if (now.time < game.openTime) return 'Upcoming'
   if (now.time < game.deadline) return 'Open'
   if (now.time < game.closeTime) return 'Locked'
   return 'Closed'
 }
-module.exports = { clock, dayOffset, gameState }
+module.exports = { clock, dayOffset, gameState, roundState }

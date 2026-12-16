@@ -19,8 +19,8 @@ function Ball({ x, y, size, color, value, tilt, ink }) {
     <text textAnchor="middle" y="13" fill={ink} fontSize="36" fontWeight="800" letterSpacing="-2">{value}</text>
   </g>
 }
-export default function Skyline() {
-  return <svg className="skyline" viewBox="0 0 800 490" aria-hidden="true">
+export default function Skyline({ landscape = false }) {
+  return <svg className="skyline" viewBox={landscape ? '0 118 800 372' : '0 0 800 490'} aria-hidden="true">
     <defs>
       <linearGradient id="glint" x2="0" y2="1"><stop stopColor="white" stopOpacity=".66"/><stop offset="1" stopColor="white" stopOpacity="0"/></linearGradient>
       <linearGradient id="haze" x2="0" y2="1"><stop stopColor="#4872b6" stopOpacity="0"/><stop offset=".65" stopColor="#648bc4" stopOpacity=".78"/><stop offset="1" stopColor="#e1b378"/></linearGradient>
@@ -54,9 +54,14 @@ export default function Skyline() {
     </g>
     {[[87,133],[256,59],[448,137],[708,53],[595,169],[126,234],[526,41]].map(([x,y]) =>
       <path key={x} fill="#ffdb82" transform={'translate('+x+' '+y+')'} d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9"/>)}
-    <Ball x={184} y={124} size={82} tilt={-18} value="24" color="pearl" ink="#122848"/>
-    <Ball x={376} y={89} size={123} tilt={9} value="07" color="gold" ink="#192a48"/>
-    <Ball x={615} y={102} size={75} tilt={15} value="53" color="blue" ink="#fff9ed"/>
+    {landscape ? <g stroke="#193760" fill="none" strokeWidth="3" strokeLinecap="round">
+      {[[261,206],[300,172],[347,200],[586,187],[633,159]].map(([x,y]) =>
+        <path key={x} transform={'translate('+x+' '+y+')'} d="M-10-4Q-4-4 0 2Q3-5 11-6"/>)}
+    </g> : <>
+      <Ball x={184} y={124} size={82} tilt={-18} value="24" color="pearl" ink="#122848"/>
+      <Ball x={376} y={89} size={123} tilt={9} value="07" color="gold" ink="#192a48"/>
+      <Ball x={615} y={102} size={75} tilt={15} value="53" color="blue" ink="#fff9ed"/>
+    </>}
     <Blocks offset={23} base={370} height={127} size={22} color="#456598"/>
     <path fill="#203f6c" d="M0 395V218L54 198V395H77V262H85V247H112V262H121V395H663V232H713V395H745V181H755V156H758V181H770V195H800V445H0Z" />
     <path fill="url(#lights)" d="M2 392V222L51 206V394H80V268H115V393H666V237H710V395H749V197H800V403H0Z"/>
